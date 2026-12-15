@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel comercial · Biomédica Supply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --background:#f6f8fb; --card:#fff; --foreground:#101725; --border:#e3e8f0;
+  --muted:#eef2f7; --muted-fg:#5a6473;
+  --primary:#0072CD; --primary-fg:#fff;
+  --primary-soft:color-mix(in oklab,var(--primary) 10%,white);
+  --primary-edge:color-mix(in oklab,var(--primary) 40%,white);
+  --primary-deep:color-mix(in oklab,var(--primary) 62%,#0b1220);
+  --ring:color-mix(in oklab,var(--primary) 40%,transparent);
+  --sidebar:#fff; --sidebar-border:#e3e8f0; --sidebar-accent:#e6f1fb; --sidebar-accent-fg:#044A80;
+  --sev-peligro:#fef2f2; --sev-peligro-fg:#b91c1c; --sev-peligro-borde:#fecaca; --sev-peligro-punto:#dc2626;
+  --sev-aviso:#fffbeb;   --sev-aviso-fg:#92400e;   --sev-aviso-borde:#fde68a;   --sev-aviso-punto:#d97706;
+  --sev-exito:#ecfdf5;   --sev-exito-fg:#065f46;   --sev-exito-borde:#a7f3d0;   --sev-exito-punto:#059669;
+  --sev-info:#eff6ff;    --sev-info-fg:#1d4ed8;    --sev-info-borde:#bfdbfe;    --sev-info-punto:#2a78d6;
+  --sev-neutro:#eef2f7;  --sev-neutro-fg:#5a6473;  --sev-neutro-borde:#e3e8f0;  --sev-neutro-punto:#94a3b8;
+  --chart-1:var(--primary); --chart-2:#b7d6ef; --chart-rail:#eef2f7;
+  --toast:#101725;
+  --radius:10px; --radius-card:12px; --row-h:42px;
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--foreground);background:var(--background);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}
+button,input,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;box-shadow:0 0 0 4px var(--ring)}
+.shell{display:flex;height:100dvh}
+.side{width:240px;flex:none;background:var(--sidebar);border-right:1px solid var(--sidebar-border);display:flex;flex-direction:column}
+.brand{height:72px;display:flex;align-items:center;padding:0 20px;flex:none}
+.brand img{width:150px;height:auto;display:block}
+.nav{flex:1;overflow-y:auto;padding:4px 12px}
+.nav h4{margin:14px 8px 6px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted-fg)}
+.nav a,.nav .off{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:9px;color:#27313f;text-decoration:none;font-size:14px;font-weight:500;border:0;background:none;width:100%;text-align:left;cursor:pointer}
+.nav a:hover,.nav .off:hover{background:var(--muted)}
+.nav a.on{background:var(--sidebar-accent);color:var(--sidebar-accent-fg);position:relative}
+.nav a.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--primary)}
+.nav .off{color:#6b7482}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.me{border-top:1px solid var(--sidebar-border);padding:12px 16px;display:flex;gap:10px;align-items:center;flex:none}
+.me i{width:32px;height:32px;border-radius:9px;background:var(--primary);color:#fff;font:600 13px var(--font);display:grid;place-items:center;font-style:normal}
+.me b{display:block;font-weight:500;font-size:13px}.me span{font-size:12px;color:var(--muted-fg)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:56px;flex:none;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 24px}
+.topbar .org{font-weight:500;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .org small{font-weight:400;color:var(--muted-fg);font-size:13px;margin-left:8px}
+.topbar .sp{margin-left:auto;flex:none}
+main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font:500 22px var(--font);margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted-fg);margin:0 0 18px;max-width:70ch}
+.pie{margin:24px auto 0;max-width:1500px;padding:12px 0 4px;color:var(--muted-fg);font-size:12.5px;border-top:1px solid var(--border)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;border:1px solid;font-size:12px;font-weight:500;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.peligro{background:var(--sev-peligro);color:var(--sev-peligro-fg);border-color:var(--sev-peligro-borde)}.chip.peligro::before{background:var(--sev-peligro-punto)}
+.chip.aviso{background:var(--sev-aviso);color:var(--sev-aviso-fg);border-color:var(--sev-aviso-borde)}.chip.aviso::before{background:var(--sev-aviso-punto)}
+.chip.exito{background:var(--sev-exito);color:var(--sev-exito-fg);border-color:var(--sev-exito-borde)}.chip.exito::before{background:var(--sev-exito-punto)}
+.chip.info{background:var(--sev-info);color:var(--sev-info-fg);border-color:var(--sev-info-borde)}.chip.info::before{background:var(--sev-info-punto)}
+.chip.neutro{background:var(--sev-neutro);color:var(--sev-neutro-fg);border-color:var(--sev-neutro-borde)}.chip.neutro::before{background:var(--sev-neutro-punto)}
+.chip.nuevo{margin-left:8px;height:18px;font-size:11px;padding:0 7px;background:var(--primary);color:#fff;border-color:var(--primary)}.chip.nuevo::before{background:#fff}
+.chip.ej{height:20px;font-size:11px}.chip.ej::before{display:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card)}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--muted);border-radius:999px;padding:3px}
+.seg button{min-height:32px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:500;color:#27313f;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--sidebar-accent-fg);box-shadow:0 1px 2px rgba(16,23,37,.12)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{padding:14px 16px}
+.kpi .top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted-fg);font-size:13px;min-height:22px}
+.kpi b{display:block;font:500 28px var(--font);letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted-fg);font-size:12px;display:block}
+.kpi.hl{border-color:var(--primary-edge);background:var(--primary-soft)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card h2{margin:0;font:500 14px var(--font)}
+.card .hd{padding:14px 16px 4px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.card .def{padding:0 16px;color:var(--muted-fg);font-size:12.5px}
+.bars{padding:12px 16px 16px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:150px 1fr 76px;align-items:center;gap:10px;font-size:13px}
+.bar .rail{height:10px;border-radius:6px;background:var(--chart-rail);overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:6px;background:var(--chart-1)}
+.bar .v{font:500 12px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cols{display:flex;gap:18px;align-items:flex-end;height:190px;padding:16px 20px 8px}
+.cg{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;min-width:0}
+.pair{flex:1;width:100%;display:flex;gap:6px;align-items:flex-end;justify-content:center}
+.pair i{display:block;width:34%;max-width:44px;border-radius:5px 5px 0 0;min-height:3px;font-style:normal}
+.pair i.a{background:var(--chart-2)}.pair i.b{background:var(--chart-1)}
+.cg small{font-size:12px;color:var(--muted-fg);white-space:nowrap}
+.lgd{display:flex;gap:14px;padding:0 16px 14px;font-size:12.5px;color:var(--muted-fg);flex-wrap:wrap}
+.lgd s{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;text-decoration:none;vertical-align:-1px}
+.vals{display:flex;gap:18px;padding:0 20px 14px;font-size:12px;color:var(--muted-fg)}
+.vals span{flex:1;text-align:center;font-family:var(--mono)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.panel{overflow:hidden}
+.ph{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ph h2{font:500 14px var(--font)}
+.flt{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 0}
+.flt button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--muted);color:#27313f;font-size:13px;cursor:pointer;white-space:nowrap}
+.flt button:hover{background:#e3e9f1}
+.flt button[aria-pressed=true]{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.filters2{display:flex;gap:8px;padding:10px 16px 12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.filters2 select,.filters2 input{min-height:36px;border:1px solid var(--border);border-radius:9px;background:#fff;padding:0 10px;font-size:13px;color:var(--foreground)}
+.filters2 input{flex:1;min-width:160px}
+table{width:100%;border-collapse:collapse}
+th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted-fg);text-align:left;padding:0 12px;height:36px;background:#fff;border-bottom:1px solid var(--border);white-space:nowrap}
+th.r,td.r{text-align:right}
+td{padding:6px 12px;border-bottom:1px solid #eef2f7;height:var(--row-h);vertical-align:middle;font-size:13px}
+td small{display:block;color:var(--muted-fg);font-size:12px}
+td:not(:first-child){white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--background)}
+tr.row.sel td{background:var(--primary-soft)}
+.vacio{padding:28px 16px;text-align:center;color:var(--muted-fg)}
+.cards{display:none}
+.lc{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f7;background:#fff;padding:12px 14px;min-height:64px;cursor:pointer;color:inherit}
+.lc:last-child{border-bottom:0}
+.lc .l1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lc .l1 b{font-weight:500;font-size:14px}
+.lc .l2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;color:var(--muted-fg);font-size:12.5px}
+.detail{position:sticky;top:0;max-height:calc(100dvh - 130px);overflow:auto}
+.detail .dh{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.detail h2{font:500 16px var(--font);margin:0}
+.detail .meta{color:var(--muted-fg);font-size:13px;margin-top:2px}
+.detail .body{padding:14px 16px 18px}
+.x{display:none;min-width:44px;min-height:44px;border:1px solid var(--border);background:var(--background);border-radius:9px;cursor:pointer;align-items:center;justify-content:center;flex:none}
+.x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+dl.f{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;margin:0 0 14px}
+dl.f dt{color:var(--muted-fg);font-size:12.5px}
+dl.f dd{margin:0;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.box{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.box h3{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted-fg);margin:0 0 6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tr{max-height:260px;overflow-y:auto;display:grid;gap:6px}
+.tr p{margin:0;padding:7px 10px;border-radius:9px;background:var(--background);border:1px solid #eef2f7;font-size:13px}
+.tr p.in{background:var(--primary-soft);border-color:var(--primary-edge)}
+.tr b{display:block;font:500 11px var(--mono);color:var(--muted-fg);margin-bottom:2px}
+.prod{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
+.prod span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--border);background:var(--background);color:var(--foreground);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--muted)}
+.btn.p{background:var(--primary);color:#fff;border-color:var(--primary)}.btn.p:hover{background:var(--primary-deep)}
+.seg2{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.segi{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.segi b{font-weight:500;display:block}.segi small{color:var(--muted-fg);font-size:12.5px}
+.camp{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.wa{background:#e9efe6;border-radius:12px;padding:14px;font-size:13px}
+.wa .m{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 1px rgba(16,23,37,.1);max-width:320px;white-space:pre-line}
+.wa .m u{text-decoration:none;color:#0b6bcb}
+.wa .t{font:500 11px var(--mono);color:#5a6473;margin-bottom:8px}
+.toast{position:fixed;right:24px;bottom:24px;z-index:60;background:var(--toast);color:#fff;border-radius:10px;padding:12px 16px;font-size:13px;max-width:340px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:none}
+.tabbar{display:none}
+@media(max-width:1180px){
+  .work{grid-template-columns:1fr}
+  .detail{position:fixed;inset:0;max-height:none;z-index:50;border-radius:0;border:0;transform:translateX(100%);visibility:hidden;transition:transform .22s,visibility .22s;padding-bottom:var(--safe-b)}
+  .detail.open{transform:none;visibility:visible}
+  .x{display:inline-flex}
+  .detail .dh{position:sticky;top:0;background:#fff;z-index:1}
+}
+@media(max-width:1000px){
+  .side{display:none}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row2,.seg2,.camp{grid-template-columns:1fr}
+  .topbar{padding:0 16px}
+  main{padding:16px 16px 12px}
+  .tabbar{display:flex;flex:none;background:#fff;border-top:1px solid var(--border);padding:4px 6px calc(4px + var(--safe-b));overflow-x:auto;gap:2px}
+  .tabbar a{flex:0 0 auto;min-width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:0 6px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:500;color:var(--muted-fg)}
+  .tabbar a.on{color:var(--sidebar-accent-fg);background:var(--sidebar-accent)}
+  .tabbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .toast{right:16px;left:16px;max-width:none;bottom:calc(76px + var(--safe-b))}
+}
+@media(max-width:720px){
+  .tablewrap.lead{display:none}
+  .cards{display:block}
+  h1{font-size:20px}
+  .bar{grid-template-columns:100px 1fr 62px}
+  dl.f{grid-template-columns:100px 1fr}
+  .flt{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .flt button{min-height:44px;flex:none}
+  .filters2 select{flex:1 1 calc(50% - 4px);min-width:0;text-overflow:ellipsis}.filters2 input{flex:1 1 100%}.flt{scrollbar-width:none}.flt::-webkit-scrollbar{display:none}
+  .topbar .org small{display:none}
+  .cols{gap:10px;padding:16px 8px 8px}
+  .vals{gap:10px;padding:0 8px 14px}
+}
+@media(max-width:480px){.kpi b{font-size:22px}.kpis{gap:8px}.kpi{padding:12px}.kpi .top{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Navegación del panel">
+    <div class="brand"><img src="./assets/header-mini-biomedica-supply.png" alt="Biomédica Supply"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="me"><i>BS</i><div><b>Equipo comercial</b><span>Biomédica Supply · Ventas</span></div></div>
+  </aside>
+  <div class="col">
+    <header class="topbar">
+      <span class="org">Biomédica Supply<small>Panel comercial</small></span>
+      <span class="sp chip neutro ej">Datos de ejemplo</span>
+    </header>
+    <main id="main"><div class="wrap" id="view"></div>
+      <div class="pie">Vista ilustrativa con datos de ejemplo. La facturación se queda en su sistema actual.</div>
+    </main>
+    <nav class="tabbar" aria-label="Secciones" id="tabbar"></nav>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var $ = function(i){ return document.getElementById(i); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function svg(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'; }
+function sol(n){ return 'S/ '+Math.round(n).toLocaleString('es-PE'); }
+var toastT;
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('on'); },3800); }
+var AVISO='Disponible en la implementación';
+
+/* ======================= CATÁLOGO (15 productos, precios de ejemplo) ======================= */
+var PROD = {
+ 'guantes-nitrilo':['Guantes de nitrilo caja x100',28],'guantes-latex':['Guantes de látex caja x100',22],
+ 'mascarilla-3p':['Mascarilla 3 pliegues caja x50',9],'mascarilla-kn95':['Mascarilla KN95 caja x20',25],
+ 'gorro':['Gorro descartable x100',18],'cubrecalzado':['Cubrecalzado antideslizante x100',30],
+ 'alcohol-70-galon':['Alcohol 70° galón 3.8 L',35],'alcohol-gel':['Alcohol gel 70° 1 L',18],
+ 'alcohol-pad':['Alcohol Pad caja x100',12],'supersafe-d':['Supersafe D desinfectante 1 L',45],
+ 'bio-zim':['Bio Zim enzimático 1 L',55],'cidex-opa':['Cidex OPA 3.78 L',260],
+ 'hibiclen':['Hibiclen AV 4% 1 L',65],'gasa-dental':['Gasa dental 2x2 x200',15],'hemotamp':['Hemotamp caja x10',75]
+};
+var RUBROS=['odontológico','veterinario','clínico/hospitalario','podología','salón de belleza','restaurante','otro'];
+var RUBRO_T={'odontológico':'Odontológico','veterinario':'Veterinario','clínico/hospitalario':'Clínico / hospitalario','podología':'Podología','salón de belleza':'Salón de belleza','restaurante':'Restaurante','otro':'Otro'};
+var DEPTOS=['Lima','Arequipa','La Libertad','Piura','Lambayeque','Cusco','Junín','Ica'];
+var ESTADOS={pago_validado:['Pagado','exito'],pago_en_validacion:['Pago en validación','aviso'],derivado_asesor:['Derivado a asesor','info'],en_conversacion:['En conversación','neutro']};
+var HUMANOS=['Carla Quispe','Luis Mendoza','Rosa Huamán'];
+var BIA='Bia (IA)';
+/* Escala real del cliente (cifras de Fernando), fijas y rotuladas «Ejemplo». Los leads del simulador se suman encima. */
+var CFG={invSemana:250,invMes:1000,leadsDia:70,cierre:0.015,ticket:120}; /* cierre: ~31 ventas al mes sobre ~2,100 leads, la cifra que Fernando confirmó («más o menos, sí»). El «15 %» que dijo es ambiguo: se confirma en la reunión. */
+var MUESTRA='<span class="chip neutro ej">Muestra de ejemplo</span>';
+var NOW=Date.now(), H=3600e3;
+
+/* ======================= DATOS DE EJEMPLO (deterministas) ======================= */
+function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+var POOL={
+ 'odontológico':{n:['Clínica Dental Sonrisa Norte','Odonto Centro Andino','Dental Plus Studio','Consultorio Dra. Paredes','OdontoVida','Dental Arce','Sonríe Dental','Centro Odontológico Alba'],p:['guantes-nitrilo','mascarilla-3p','gasa-dental','hemotamp','cidex-opa','bio-zim','hibiclen','gorro']},
+ 'veterinario':{n:['Veterinaria Patitas','Clínica Vet San Roque','PetCare Sur','Vet Pampa Verde','Mundo Animal Vet'],p:['guantes-nitrilo','cubrecalzado','bio-zim','supersafe-d','alcohol-70-galon','cidex-opa']},
+ 'clínico/hospitalario':{n:['Policlínico San Gabriel','Centro Médico Los Olivos','Clínica Santa Lucía','Posta Médica Andina','Centro de Salud Mirador'],p:['mascarilla-kn95','guantes-nitrilo','cubrecalzado','gorro','hibiclen','alcohol-gel']},
+ 'podología':{n:['Podología Pie Sano','Centro Podal Andino','PodoCare Perú'],p:['guantes-latex','bio-zim','alcohol-pad','supersafe-d']},
+ 'salón de belleza':{n:['Salón Glamour','Studio Bella Piel','Barbería Don Lucho','Spa Armonía','Estética Viva'],p:['guantes-latex','alcohol-gel','supersafe-d','mascarilla-3p']},
+ 'restaurante':{n:['Restaurante El Fogón','Cevichería Mar Azul','Pollería Don Beto'],p:['alcohol-gel','supersafe-d','guantes-latex','gorro']},
+ 'otro':{n:['Laboratorio Genos','Gimnasio FitLife','Colegio Los Pinos'],p:['alcohol-pad','mascarilla-3p','alcohol-gel']}
+};
+var DIST={'Lima':['Miraflores','San Borja','Surco','Los Olivos','San Juan de Lurigancho','Comas'],'Arequipa':['Cayma','Yanahuara'],'La Libertad':['Trujillo','Víctor Larco'],'Piura':['Castilla','Piura'],'Lambayeque':['Chiclayo','José L. Ortiz'],'Cusco':['Wanchaq','Cusco'],'Junín':['Huancayo','El Tambo'],'Ica':['Ica','Chincha']};
+var NOMB=['Marcela','Jorge','Patricia','Hugo','Lucía','Renzo','Sandra','Víctor','Elena','Raúl','Milagros','César','Diana','Álvaro'];
+var APE=['Salazar','Ríos','Campos','Vega','Torres','Rojas','Flores','Chávez','Ponce','Delgado'];
+var CAMPS=['Bioseguridad consultorios','Desinfectantes y limpieza','Guantes y mascarillas','Línea odontología'];
+var CANALES=['WhatsApp','WhatsApp','Instagram','Messenger'];
+function seed(){
+  var R=rng(1214), out=[], hoyH=Math.max(0.5,new Date().getHours()+new Date().getMinutes()/60);
+  var rubW=['odontológico','odontológico','odontológico','odontológico','veterinario','veterinario','clínico/hospitalario','clínico/hospitalario','clínico/hospitalario','podología','salón de belleza','salón de belleza','restaurante','otro'];
+  var depW=['Lima','Lima','Lima','Lima','Lima','Arequipa','Arequipa','La Libertad','La Libertad','Piura','Lambayeque','Cusco','Junín','Ica'];
+  var pick=function(a){ return a[Math.floor(R()*a.length)]; };
+  for(var i=0;i<40;i++){
+    var rubro=pick(rubW), pool=POOL[rubro], depto=pick(depW);
+    var hrs = i<5 ? (0.3+R()*(hoyH-0.3)) : (hoyH+ (i-4)/36*27*24*(0.9+R()*0.2));
+    var roll=R(), estado, asesor=BIA, derivado=false, respMin=null;
+    if(roll<0.28) estado='pago_validado';
+    else if(roll<0.40) estado='pago_en_validacion';
+    else if(roll<0.66){ derivado=true; asesor=HUMANOS[i%3]; estado = R()<0.45?'pago_validado':'derivado_asesor'; respMin=Math.round(3+R()*(i%3===1?38:20)); }
+    else estado='en_conversacion';
+    if(i<5 && estado==='en_conversacion' && i%2) estado='pago_en_validacion';
+    var n=1+Math.floor(R()*3), ps=[], used={};
+    for(var k=0;k<n;k++){ var id=pick(pool.p); if(used[id]) continue; used[id]=1; var q=1+Math.floor(R()*(derivado?9:4)); if(id==='cidex-opa') q=1+Math.floor(R()*2); ps.push({nombre:PROD[id][0],cantidad:q,precio:PROD[id][1]}); }
+    var total=ps.reduce(function(s,p){return s+p.cantidad*p.precio;},0);
+    if(estado==='en_conversacion') ps=ps.slice(0,1);
+    if(estado==='en_conversacion') total=ps.reduce(function(s,p){return s+p.cantidad*p.precio;},0);
+    out.push({id:'ej-'+(100+i),fecha:new Date(NOW-hrs*H).toISOString(),nombre:pick(NOMB)+' '+pick(APE),negocio:pick(pool.n),rubro:rubro,departamento:depto,distrito:pick(DIST[depto]),canal:pick(CANALES),campana:pick(CAMPS),productos:ps,total:total,estado:estado,medio_pago:(estado==='pago_validado'||estado==='pago_en_validacion')?(R()<0.6?'Yape':'Transferencia'):'',asesor:asesor,derivado:derivado,resp_min:respMin,primera_respuesta_seg:Math.round(4+R()*11),tel:'555 01'+(10+i),nuevo:false,ejemplo:true});
+  }
+  return out;
+}
+/* ======================= DATOS DEL SIMULADOR (localStorage) ======================= */
+function cargarSim(){
+  var raw=[]; try{ raw=JSON.parse(localStorage.getItem('biomedica:leads:v1')||'[]'); }catch(e){ raw=[]; }
+  if(!Array.isArray(raw)) raw=[];
+  return raw.filter(function(l){ return l && typeof l==='object'; }).map(function(l,i){
+    var r=RUBROS.indexOf(l.rubro)>-1?l.rubro:'otro', ps=Array.isArray(l.productos)?l.productos:[];
+    var tot=Number(l.total); if(!isFinite(tot)) tot=ps.reduce(function(s,p){return s+(Number(p.cantidad)||0)*(Number(p.precio)||0);},0);
+    var est=ESTADOS[l.estado]?l.estado:'en_conversacion';
+    var asesor=l.asesor||BIA;
+    var f=new Date(l.fecha); if(isNaN(f)) f=new Date();
+    return {id:String(l.id||('sim-'+i)),fecha:f.toISOString(),nombre:l.nombre||'Cliente',negocio:l.negocio||'Negocio',rubro:r,departamento:l.departamento||'Lima',distrito:l.distrito||'',canal:l.canal||'WhatsApp',campana:l.campana||'Simulador',productos:ps,total:tot,estado:est,medio_pago:l.medio_pago||'',asesor:asesor,derivado:asesor!==BIA||est==='derivado_asesor',resp_min:null,primera_respuesta_seg:Number(l.primera_respuesta_seg)||null,tel:'',nuevo:l.nuevo!==false,ejemplo:false};
+  });
+}
+var all=[];
+function cargar(){
+  var sim=cargarSim().sort(function(a,b){return b.fecha<a.fecha?-1:1;});
+  var ej=seed().sort(function(a,b){return b.fecha<a.fecha?-1:1;});
+  all=sim.concat(ej);
+}
+/* ======================= CÁLCULOS ======================= */
+function pagado(l){ return l.estado==='pago_validado'; }
+function enRango(l,dias){ return NOW-new Date(l.fecha).getTime() <= dias*24*H; }
+function suma(a,f){ return a.reduce(function(s,x){return s+f(x);},0); }
+function mediana(a){ if(!a.length) return null; a=a.slice().sort(function(x,y){return x-y;}); return a[Math.floor(a.length/2)]; }
+function agrupar(L,keyf,valf){ var m={}; L.forEach(function(l){ var k=keyf(l); m[k]=(m[k]||0)+valf(l); }); return m; }
+function barras(items,fmt){
+  var max=Math.max.apply(null,items.map(function(i){return i.v;}).concat([1]));
+  return items.map(function(i){ return '<div class="bar"><span title="'+esc(i.k)+'">'+esc(i.k)+'</span><span class="rail"><span class="fill" style="width:'+Math.round(i.v*100/max)+'%"></span></span><span class="v">'+esc(fmt?fmt(i.v):i.v)+'</span></div>'; }).join('');
+}
+function fechaCorta(iso){ var d=new Date(iso); return d.toLocaleDateString('es-PE',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false}); }
+function chipEstado(e){ var x=ESTADOS[e]||ESTADOS.en_conversacion; return '<span class="chip '+x[1]+'">'+x[0]+'</span>'; }
+function nuevoChip(l){ return l.nuevo?'<span class="chip nuevo">nuevo</span>':''; }
+function ejChip(t){ return '<span class="chip neutro ej">'+(t||'Ejemplo')+'</span>'; }
+function resumenProd(l){ var p=l.productos||[]; if(!p.length) return '—'; return esc(p[0].nombre)+(p.length>1?' +'+(p.length-1):''); }
+
+/* ======================= SECCIONES ======================= */
+var periodo='semana', sel=null, f={estado:'Todos',rubro:'',depto:'',q:''};
+var NAV=[
+ {id:'inicio',t:'Resumen',ic:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'},
+ {id:'leads',t:'Leads y pedidos',ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-3.5-5.4"/>'},
+ {id:'rubro',t:'Por rubro',ic:'<path d="M4 7h16M4 12h10M4 17h6"/>'},
+ {id:'depto',t:'Por departamento',ic:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'},
+ {id:'productos',t:'Productos',ic:'<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>'},
+ {id:'equipo',t:'Equipo',ic:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'},
+ {id:'campanas',t:'Campañas',ic:'<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 9a4 4 0 0 1 0 6"/>'},
+ {id:'seguimiento',t:'Seguimiento',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}
+];
+var DEMO=[
+ {t:'Simulador WhatsApp',href:'/whatsapp',ic:'<path d="M21 12a8 8 0 0 1-11.9 7L3 21l2-5.6A8 8 0 1 1 21 12z"/>'},
+ {t:'Sitio',href:'/',ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'}
+];
+function seccion(){ var h=(location.hash||'#inicio').slice(1); return NAV.some(function(n){return n.id===h;})?h:'inicio'; }
+function renderNav(){
+  var s=seccion();
+  $('nav').innerHTML=NAV.map(function(n){ return '<a href="#'+n.id+'"'+(n.id===s?' class="on" aria-current="page"':'')+'>'+svg(n.ic)+n.t+'</a>'; }).join('')+
+   '<button type="button" class="off" data-off="1">'+svg('<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>')+'Facturación</button>'+
+   '<h4>Demo</h4>'+DEMO.map(function(n){ return '<a href="'+n.href+'">'+svg(n.ic)+n.t+'</a>'; }).join('');
+  Array.prototype.forEach.call($('nav').querySelectorAll('[data-off]'),function(b){ b.onclick=function(){ toast(AVISO); }; });
+  $('tabbar').innerHTML=NAV.map(function(n){ return '<a href="#'+n.id+'"'+(n.id===s?' class="on" aria-current="page"':'')+'>'+svg(n.ic)+(n.id==='leads'?'Leads':n.id==='depto'?'Depto.':n.t)+'</a>'; }).join('')+
+   DEMO.map(function(n){ return '<a href="'+n.href+'">'+svg(n.ic)+(n.t==='Simulador WhatsApp'?'Simulador':n.t)+'</a>'; }).join('');
+}
+function head(t,s){ return '<h1>'+t+'</h1><p class="sub">'+s+'</p>'; }
+
+function vInicio(){
+  var dias=periodo==='semana'?7:30, sim=all.filter(function(l){return !l.ejemplo&&enRango(l,dias);});
+  var inv=periodo==='semana'?CFG.invSemana:CFG.invMes;
+  var baseLeads=CFG.leadsDia*dias, basePag=Math.round(baseLeads*CFG.cierre);
+  var simPag=sim.filter(pagado), nLeads=baseLeads+sim.length, nPag=basePag+simPag.length;
+  var ventas=basePag*CFG.ticket+suma(simPag,function(l){return l.total;});
+  var hoy=CFG.leadsDia+all.filter(function(l){ return !l.ejemplo&&new Date(l.fecha).toDateString()===new Date().toDateString(); }).length;
+  var med=mediana(all.map(function(l){return l.primera_respuesta_seg;}).filter(Boolean))||9;
+  var K=[
+   ['Inversión en anuncios',sol(inv),periodo==='semana'?'Por semana':'Por mes',0],
+   ['Ventas atribuidas',sol(ventas),'~'+nPag.toLocaleString('es-PE')+' pedidos · ticket de ejemplo '+sol(CFG.ticket),0],
+   ['ROAS',(inv?ventas/inv:0).toFixed(1).replace('.',',')+'x','Ventas ÷ inversión',0],
+   ['Leads hoy','~'+hoy,'Unos '+CFG.leadsDia+' por día (ejemplo) + simulador',0],
+   ['Leads sin responder ahora','0','Con Bia · antes: 7 chats esperando (ejemplo)',1],
+   ['Primera respuesta',med+' s','Bia · el equipo respondía en ~38 min (ejemplo)',1],
+   ['Tasa de cierre',(nPag*100/nLeads).toFixed(1).replace('.',',')+' %','Unas 31 ventas al mes, según lo conversado (ejemplo)',0],
+   ['Leads del período','~'+nLeads.toLocaleString('es-PE'),periodo==='semana'?'Últimos 7 días':'Últimos 30 días',0]
+  ];
+  var kp=K.map(function(k){ return '<div class="card kpi'+(k[3]?' hl':'')+'"><div class="top"><span>'+k[0]+'</span>'+ejChip()+'</div><b>'+k[1]+'</b><small>'+k[2]+'</small></div>'; }).join('');
+  var wk=CFG.leadsDia*7, sem=[0,1,2,3].map(function(w){
+    var a=w*7, b=a+7, ss=sim.length||all.filter(function(l){return !l.ejemplo;}).length?all.filter(function(l){ var d=(NOW-new Date(l.fecha).getTime())/(24*H); return !l.ejemplo&&d>=a&&d<b&&pagado(l); }):[];
+    return {n:w===0?'Esta semana':'Hace '+w+' sem.',inv:CFG.invSemana,v:Math.round(wk*CFG.cierre)*CFG.ticket+suma(ss,function(l){return l.total;})};
+  }).reverse();
+  var mx=Math.max.apply(null,sem.map(function(s){return Math.max(s.inv,s.v);}).concat([1]));
+  var cols=sem.map(function(s){ return '<div class="cg"><div class="pair"><i class="a" style="height:'+Math.round(s.inv*100/mx)+'%"></i><i class="b" style="height:'+Math.round(s.v*100/mx)+'%"></i></div><small>'+s.n+'</small></div>'; }).join('');
+  var vals=sem.map(function(s){ return '<span>'+sol(s.inv)+' / '+sol(s.v)+'</span>'; }).join('');
+  var emb=[['Leads recibidos',nLeads],['Pedidos pagados',nPag]].map(function(x){return {k:x[0],v:x[1]};});
+  return head('Resumen','Lo que invierte en anuncios frente a lo que vende, y qué tan rápido responde su equipo.')+
+   '<div class="tools"><div class="seg" role="group" aria-label="Período"><button type="button" data-p="semana" aria-pressed="'+(periodo==='semana')+'">Semana</button><button type="button" data-p="mes" aria-pressed="'+(periodo==='mes')+'">Mes</button></div>'+ejChip('Datos de ejemplo')+'</div>'+
+   '<div class="kpis">'+kp+'</div>'+
+   '<div class="row2"><section class="card"><div class="hd"><h2>Inversión vs ventas</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Por semana, últimas 4 semanas (inversión / ventas atribuidas). Ticket de ejemplo '+sol(CFG.ticket)+'.</div><div class="cols">'+cols+'</div><div class="vals">'+vals+'</div><div class="lgd"><span><s style="background:var(--chart-2)"></s>Inversión</span><span><s style="background:var(--chart-1)"></s>Ventas atribuidas</span></div></section>'+
+   '<section class="card"><div class="hd"><h2>Embudo del período</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Leads recibidos y pedidos pagados (cierre de ejemplo '+(CFG.cierre*100).toFixed(1).replace('.',',')+' %).</div><div class="bars">'+barras(emb,function(v){return v.toLocaleString('es-PE');})+'</div></section></div>';
+}
+function filtrados(){
+  var q=f.q.toLowerCase();
+  return all.filter(function(l){
+    if(f.estado==='Nuevo'&&!l.nuevo) return false;
+    if(f.estado!=='Todos'&&f.estado!=='Nuevo'){ var x=ESTADOS[l.estado]; if(!x||x[0]!==f.estado) return false; }
+    if(f.rubro&&l.rubro!==f.rubro) return false;
+    if(f.depto&&l.departamento!==f.depto) return false;
+    if(q&&(l.negocio+' '+l.nombre+' '+l.distrito).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function vLeads(){
+  var fl=['Todos','Nuevo','En conversación','Pago en validación','Pagado','Derivado a asesor'];
+  return head('Leads y pedidos','Muestra de los últimos 40 leads (datos de ejemplo). Los marcados «nuevo» vienen del simulador.')+
+  '<div class="work"><section class="card panel"><div class="flt" id="flt" role="group" aria-label="Filtrar por estado">'+fl.map(function(x){return '<button type="button" data-f="'+x+'" aria-pressed="'+(x===f.estado)+'">'+x+'</button>';}).join('')+'</div>'+
+  '<div class="filters2"><select id="frub" aria-label="Rubro"><option value="">Todos los rubros</option>'+RUBROS.map(function(r){return '<option value="'+r+'"'+(f.rubro===r?' selected':'')+'>'+RUBRO_T[r]+'</option>';}).join('')+'</select>'+
+  '<select id="fdep" aria-label="Departamento"><option value="">Todos los departamentos</option>'+DEPTOS.map(function(r){return '<option'+(f.depto===r?' selected':'')+'>'+r+'</option>';}).join('')+'</select>'+
+  '<input id="fq" type="search" placeholder="Buscar negocio o contacto" aria-label="Buscar" value="'+esc(f.q)+'"></div>'+
+  '<div id="tabla"></div></section><aside class="card detail" id="detail" aria-label="Detalle del lead"></aside></div>';
+}
+function pintaTabla(){
+  var rows=filtrados();
+  if(!rows.some(function(l){return l.id===sel;})) sel=rows.length?rows[0].id:null;
+  var t='<div class="tablewrap lead"><table><thead><tr><th>Negocio / contacto</th><th>Rubro</th><th>Departamento</th><th>Productos</th><th class="r">Total</th><th>Estado</th><th>Asesor</th></tr></thead><tbody>'+
+   (rows.length?rows.map(function(l){ return '<tr class="row'+(l.id===sel?' sel':'')+'" tabindex="0" data-id="'+esc(l.id)+'"><td><b style="font-weight:500">'+esc(l.negocio)+'</b>'+nuevoChip(l)+'<small>'+esc(l.nombre)+' · '+fechaCorta(l.fecha)+'</small></td><td>'+RUBRO_T[l.rubro]+'</td><td>'+esc(l.departamento)+'</td><td>'+resumenProd(l)+'</td><td class="r num">'+sol(l.total)+'</td><td>'+chipEstado(l.estado)+'</td><td>'+esc(l.asesor)+'</td></tr>'; }).join(''):'<tr><td colspan="7" class="vacio">Sin resultados con estos filtros.</td></tr>')+'</tbody></table></div>'+
+   '<div class="cards">'+(rows.length?rows.map(function(l){ return '<button type="button" class="lc" data-id="'+esc(l.id)+'"><div class="l1"><span><b>'+esc(l.negocio)+'</b>'+nuevoChip(l)+'</span><b class="num">'+sol(l.total)+'</b></div><div class="l2"><span>'+RUBRO_T[l.rubro]+' · '+esc(l.departamento)+'</span>'+chipEstado(l.estado)+'</div></button>'; }).join(''):'<div class="vacio">Sin resultados con estos filtros.</div>')+'</div>';
+  $('tabla').innerHTML=t;
+  Array.prototype.forEach.call(document.querySelectorAll('tr.row,.lc'),function(r){
+    var go=function(){ sel=r.dataset.id; pintaTabla(); pintaDetalle(true); };
+    r.onclick=go; r.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+  });
+  pintaDetalle(false);
+}
+function conversacion(l){
+  var p=l.productos&&l.productos[0]?l.productos[0].nombre:'sus productos';
+  var m=[['in','Hola, vi el anuncio de '+p+'. ¿Me pasas precio y catálogo?'],['bia','Hola, soy Bia, asistente con IA de Biomédica Supply. Te envío el flyer con el precio de ejemplo y el catálogo. ¿Para qué tipo de negocio es?'],['in','Es para '+(l.rubro==='otro'?'mi negocio':'un negocio '+RUBRO_T[l.rubro].toLowerCase())+' en '+l.departamento+'.']];
+  if(l.estado==='derivado_asesor'||l.derivado) m.push(['bia','Por el volumen del pedido te paso con '+(HUMANOS.indexOf(l.asesor)>-1?l.asesor:'un asesor')+', que te armará la cotización. Ya le dejé el resumen.']);
+  else if(l.estado==='en_conversacion') m.push(['bia','Te dejo la lista armada. Cuando quieras, confirmo el pedido y los datos de pago.']);
+  else m.push(['bia','Pedido armado por '+sol(l.total)+'. Puedes pagar por Yape o transferencia.'],['in','Listo, ya pagué por '+(l.medio_pago||'Yape')+'.']);
+  if(l.estado==='pago_en_validacion') m.push(['bia','Recibí tu constancia. El pago queda en validación y te confirmo en breve.']);
+  if(l.estado==='pago_validado') m.push(['bia','Pago validado. Tu pedido pasa a despacho.']);
+  return m;
+}
+function pintaDetalle(abrir){
+  var d=$('detail'); if(!d) return;
+  var l=all.filter(function(x){return x.id===sel;})[0];
+  if(!l){ d.innerHTML='<div class="vacio">Elige un lead para ver su detalle.</div>'; return; }
+  var tr=conversacion(l).map(function(m){ return '<p class="'+(m[0]==='in'?'in':'')+'"><b>'+(m[0]==='in'?esc(l.nombre):'Bia (IA)')+'</b>'+esc(m[1])+'</p>'; }).join('');
+  var pr=(l.productos&&l.productos.length)?l.productos.map(function(p){ return '<div class="prod"><span>'+esc(p.nombre)+' × '+(Number(p.cantidad)||0)+'</span><span>'+sol((Number(p.cantidad)||0)*(Number(p.precio)||0))+'</span></div>'; }).join('')+'<div class="prod" style="border-top:1px solid var(--border);margin-top:6px;padding-top:8px"><b>Total</b><b>'+sol(l.total)+'</b></div>':'<div class="prod"><span>Aún sin productos</span></div>';
+  d.innerHTML='<div class="dh"><div><h2>'+esc(l.negocio)+nuevoChip(l)+'</h2><div class="meta">'+esc(l.nombre)+' · '+esc(l.distrito?l.distrito+', ':'')+esc(l.departamento)+'</div></div><button type="button" class="x" id="cerrar" aria-label="Cerrar detalle">'+svg('<path d="M6 6l12 12M18 6L6 18"/>')+'</button></div>'+
+  '<div class="body"><dl class="f"><dt>Estado</dt><dd>'+chipEstado(l.estado)+'</dd><dt>Medio de pago</dt><dd>'+esc(l.medio_pago||'Aún sin definir')+'</dd><dt>Asesor</dt><dd>'+esc(l.asesor)+'</dd><dt>Canal</dt><dd>'+esc(l.canal)+'</dd><dt>Campaña</dt><dd>'+esc(l.campana)+'</dd><dt>Teléfono</dt><dd>'+esc(l.tel?l.tel+' (ejemplo)':'Del simulador')+'</dd><dt>Fecha</dt><dd>'+fechaCorta(l.fecha)+'</dd></dl>'+
+  '<div class="box"><h3>Etiquetas</h3><div class="tags"><span class="chip info">'+RUBRO_T[l.rubro]+'</span><span class="chip neutro">'+esc(l.departamento)+'</span><span class="chip neutro">'+esc(l.canal)+'</span>'+(l.derivado?'<span class="chip aviso">Derivado</span>':'')+(l.ejemplo?'':'<span class="chip exito">Del simulador</span>')+'</div></div>'+
+  '<div class="box"><h3>Productos</h3>'+pr+'</div>'+
+  '<div class="box"><h3>Conversación resumida</h3><div class="tr" tabindex="0">'+tr+'</div></div>'+
+  '<a class="btn" href="/whatsapp">Volver al simulador</a></div>';
+  $('cerrar').onclick=function(){ d.classList.remove('open'); };
+  if(abrir&&window.matchMedia('(max-width:1180px)').matches){ d.classList.add('open'); d.scrollTop=0; $('cerrar').focus(); }
+}
+function bindLeads(){
+  Array.prototype.forEach.call($('flt').children,function(b){ b.onclick=function(){ f.estado=b.dataset.f; Array.prototype.forEach.call($('flt').children,function(x){ x.setAttribute('aria-pressed',x===b); }); pintaTabla(); }; });
+  $('frub').onchange=function(){ f.rubro=this.value; pintaTabla(); };
+  $('fdep').onchange=function(){ f.depto=this.value; pintaTabla(); };
+  $('fq').oninput=function(){ f.q=this.value; pintaTabla(); };
+  pintaTabla();
+}
+function vRubro(){
+  var P=all, ventas=agrupar(P.filter(pagado),function(l){return l.rubro;},function(l){return l.total;}), leads=agrupar(P,function(l){return l.rubro;},function(l){return 1;});
+  var it=RUBROS.map(function(r){return {k:RUBRO_T[r],v:ventas[r]||0};}).sort(function(a,b){return b.v-a.v;});
+  var it2=RUBROS.map(function(r){return {k:RUBRO_T[r],v:leads[r]||0};}).sort(function(a,b){return b.v-a.v;});
+  var rows=RUBROS.map(function(r){ var n=leads[r]||0, pg=P.filter(function(l){return l.rubro===r&&pagado(l);}).length; return '<tr><td>'+RUBRO_T[r]+'</td><td class="r num">'+n+'</td><td class="r num">'+pg+'</td><td class="r num">'+(n?Math.round(pg*100/n):0)+' %</td><td class="r num">'+sol(ventas[r]||0)+'</td></tr>'; }).join('');
+  return head('Por rubro','Quién les compra: ventas y leads por tipo de negocio, para saber a quién hablarle. Muestra de ejemplo.')+
+  '<div class="row2"><section class="card"><div class="hd"><h2>Ventas por rubro (S/)</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Pagos validados, últimas 4 semanas.</div><div class="bars">'+barras(it,sol)+'</div></section>'+
+  '<section class="card"><div class="hd"><h2>Leads por rubro</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Conversaciones recibidas, últimas 4 semanas.</div><div class="bars">'+barras(it2)+'</div></section></div>'+
+  '<section class="card panel"><div class="tablewrap"><table><thead><tr><th>Rubro</th><th class="r">Leads</th><th class="r">Pagados</th><th class="r">Cierre</th><th class="r">Ventas</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
+}
+function vDepto(){
+  var v=agrupar(all.filter(pagado),function(l){return l.departamento;},function(l){return l.total;}), n=agrupar(all,function(l){return l.departamento;},function(l){return 1;});
+  var ds=Object.keys(n).sort(function(a,b){return (v[b]||0)-(v[a]||0);});
+  var top=ds[0], conv=ds.filter(function(d){return d!=='Lima'&&n[d]>=3;}).sort(function(a,b){return ((v[b]||0)/n[b])-((v[a]||0)/n[a]);})[0];
+  return head('Por departamento','Dónde invertir la siguiente campaña: ventas y leads por departamento de origen. Muestra de ejemplo.')+
+  '<div class="row2"><section class="card"><div class="hd"><h2>Ventas por departamento (S/)</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Pagos validados, últimas 4 semanas.</div><div class="bars">'+barras(ds.map(function(d){return {k:d,v:v[d]||0};}),sol)+'</div></section>'+
+  '<section class="card"><div class="hd"><h2>Leads por departamento</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Conversaciones recibidas.</div><div class="bars">'+barras(ds.map(function(d){return {k:d,v:n[d]};}))+'</div></section></div>'+
+  '<section class="card kpi hl"><div class="top"><span>Lectura sugerida</span>'+ejChip()+'</div><small style="margin-top:6px;font-size:13px;color:var(--foreground)">'+esc(top)+' concentra las ventas.'+(conv?' Fuera de Lima, <b>'+esc(conv)+'</b> es el departamento que mejor convierte por lead: buen candidato para la siguiente campaña.':'')+'</small></section>';
+}
+function vProductos(){
+  var m={};
+  all.filter(pagado).forEach(function(l){ (l.productos||[]).forEach(function(p){ var k=p.nombre; m[k]=m[k]||{u:0,s:0,r:{}}; var q=Number(p.cantidad)||0; m[k].u+=q; m[k].s+=q*(Number(p.precio)||0); m[k].r[l.rubro]=(m[k].r[l.rubro]||0)+q; }); });
+  var ks=Object.keys(m).sort(function(a,b){return m[b].s-m[a].s;});
+  var rows=ks.map(function(k,i){ var r=Object.keys(m[k].r).sort(function(a,b){return m[k].r[b]-m[k].r[a];}).slice(0,2).map(function(x){return RUBRO_T[x];}).join(', '); return '<tr><td>'+(i+1)+'. '+esc(k)+'</td><td class="r num">'+m[k].u+'</td><td class="r num">'+sol(m[k].s)+'</td><td>'+esc(r)+'</td></tr>'; }).join('');
+  return head('Productos','Qué se vende más y en qué rubro: base para decidir qué promocionar y qué stock reponer. Muestra de ejemplo.')+
+  '<div class="row2"><section class="card"><div class="hd"><h2>Más vendidos (S/)</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Pagos validados, últimas 4 semanas.</div><div class="bars">'+barras(ks.slice(0,6).map(function(k){return {k:k,v:m[k].s};}),sol)+'</div></section>'+
+  '<section class="card"><div class="hd"><h2>Más vendidos (unidades)</h2>'+ejChip('Datos de ejemplo')+'</div><div class="def">Cajas, galones o unidades según el producto.</div><div class="bars">'+barras(ks.slice().sort(function(a,b){return m[b].u-m[a].u;}).slice(0,6).map(function(k){return {k:k,v:m[k].u};}))+'</div></section></div>'+
+  '<section class="card panel"><div class="ph"><h2>Detalle por producto</h2><span class="chip neutro ej">Precios de ejemplo</span></div><div class="tablewrap"><table><thead><tr><th>Producto</th><th class="r">Unidades</th><th class="r">Ventas</th><th>Se vende más en</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4" class="vacio">Aún sin ventas.</td></tr>')+'</tbody></table></div></section>';
+}
+function vEquipo(){
+  var nombres=[BIA].concat(HUMANOS);
+  var rows=nombres.map(function(a){
+    var L=a===BIA?all:all.filter(function(l){return l.asesor===a;});
+    var dv=a===BIA?'—':L.filter(function(l){return l.derivado;}).length;
+    var hum=a===BIA?null:L.filter(function(l){return l.resp_min!=null;});
+    var pct=a===BIA?100:(hum.length?Math.round(hum.filter(function(l){return l.resp_min<15;}).length*100/hum.length):0);
+    var vc=a===BIA?all.filter(function(l){return pagado(l)&&l.asesor===BIA;}).length:L.filter(pagado).length;
+    return {a:a,n:L.length,pct:pct,dv:dv,vc:vc,t:a===BIA?'9 s':(hum.length?Math.round(hum.reduce(function(s,l){return s+l.resp_min;},0)/hum.length)+' min':'—')};
+  });
+  var tab=rows.map(function(r){ return '<tr><td><b style="font-weight:500">'+esc(r.a)+'</b>'+(r.a===BIA?'<small>Asistente con IA · 24 h</small>':'<small>Asesor · lun–vie 8:30–18:00</small>')+'</td><td class="r num">'+r.n+'</td><td class="r num">'+r.pct+' %</td><td class="r num">'+r.t+'</td><td class="r num">'+r.dv+'</td><td class="r num">'+r.vc+'</td></tr>'; }).join('');
+  return head('Equipo','Desempeño de cada asesor: cuántas conversaciones atendió y si respondió a tiempo (menos de 15 min en horario). Muestra de ejemplo.')+
+  '<section class="card panel"><div class="ph"><h2>Atención por asesor</h2>'+ejChip('Datos de ejemplo')+'</div><div class="tablewrap"><table><thead><tr><th>Asesor</th><th class="r">Atendidas</th><th class="r">A tiempo</th><th class="r">1.ª respuesta</th><th class="r">Derivaciones</th><th class="r">Ventas cerradas</th></tr></thead><tbody>'+tab+'</tbody></table></div></section>'+
+  '<p class="sub" style="margin-top:12px">Bia atiende primero cada conversación y deriva a una persona cuando hace falta (por ejemplo «¿cómo se usa?» o pedidos por volumen). Fuera de horario, el caso queda anotado para el asesor.</p>';
+}
+function vCampanas(){
+  var segs=[['Clínicas odontológicas · Lima',128],['Clínicas veterinarias · Lima y Callao',64],['Salones de belleza · La Libertad',52],['Hospitalario / clínico · provincias',41],['Podólogos · Arequipa',37],['Clientes con compra en los últimos 90 días',96]];
+  var n=128, costo=n*0.07;
+  return head('Campañas','Segmente su base y programe envíos masivos por fecha, sin escoger contacto por contacto.')+
+  '<div class="tools"><h2 style="margin:0;font:500 15px var(--font)">Segmentos guardados</h2><button type="button" class="btn p" id="prog">Programar campaña</button></div>'+
+  '<div class="seg2">'+segs.map(function(s){ return '<div class="card segi"><div><b>'+esc(s[0])+'</b><small>'+s[1]+' contactos</small></div>'+ejChip()+'</div>'; }).join('')+'</div>'+
+  '<section class="card"><div class="hd"><h2>Día del Odontólogo — plantilla de WhatsApp</h2><span class="chip info">Programada</span></div><div class="def">Campaña de ejemplo para el segmento «Clínicas odontológicas · Lima».</div>'+
+  '<div class="camp"><div><dl class="f"><dt>Fecha</dt><dd>A definir con Biomédica (ejemplo)</dd><dt>Segmento</dt><dd>Clínicas odontológicas · Lima · '+n+' contactos</dd><dt>Plantilla</dt><dd>Marketing · aprobada por Meta</dd><dt>Costo estimado</dt><dd>US$ '+costo.toFixed(2).replace('.',',')+' <span class="chip neutro ej">referencial</span></dd></dl><small style="color:var(--muted-fg)">Referencial: plantilla de marketing en Perú ≈ US$ 0,07 por mensaje entregado ('+n+' × 0,07).</small></div>'+
+  '<div class="wa"><div class="t">Vista previa del mensaje</div><div class="m">Feliz Día del Odontólogo, Dr(a). {{nombre}}.\nEste mes tenemos precios especiales en guantes, gasas y desinfectantes para su consultorio.\n<u>Ver catálogo y pedir precio</u></div></div></div></section>';
+}
+function vSeguimiento(){
+  var OFF=[24,72,168], L=all.filter(function(l){return l.estado==='en_conversacion';}).map(function(l){
+    var h=(NOW-new Date(l.fecha).getTime())/H, s=OFF.filter(function(o){return h>=o;}).length; return {l:l,h:h,s:s};
+  }).sort(function(a,b){return a.h-b.h;});
+  function hace(h){ return h<48?Math.max(1,Math.round(h))+' h':Math.round(h/24)+' días'; }
+  var rows=L.map(function(x){
+    var sig = x.s>=3 ? '<span class="chip neutro">Ciclo completo</span>' : 'Toque '+(x.s+1)+' · '+['24 h','72 h','7 días'][x.s]+' · en '+hace(OFF[x.s]-x.h);
+    return '<tr><td><b style="font-weight:500">'+esc(x.l.negocio)+'</b>'+nuevoChip(x.l)+'<small>'+esc(x.l.nombre)+' · '+RUBRO_T[x.l.rubro]+'</small></td><td>'+hace(x.h)+'</td><td class="r num">'+x.s+' / 3</td><td>'+sig+'</td></tr>';
+  }).join('');
+  return head('Seguimiento','Chats que quedaron sin cerrar y cuál es su siguiente toque automático.')+
+  '<div class="card kpi hl" style="margin-bottom:16px"><div class="top"><span>Regla de seguimiento</span>'+ejChip()+'</div><small style="margin-top:6px;font-size:13px;color:var(--foreground)">Hasta 3 toques con plantilla aprobada por Meta: a las 24 h, a las 72 h y a los 7 días. Después se detiene, para cuidar la reputación de su número.</small></div>'+
+  '<section class="card panel"><div class="ph"><h2>Cola de seguimiento · '+L.length+' chats</h2>'+ejChip('Datos de ejemplo')+'</div><div class="tablewrap"><table><thead><tr><th>Negocio / contacto</th><th>Último mensaje</th><th class="r">Toques</th><th>Siguiente toque</th></tr></thead><tbody>'+(rows||'<tr><td colspan="4" class="vacio">No hay chats sin cerrar.</td></tr>')+'</tbody></table></div></section>';
+}
+function render(){
+  cargar(); renderNav();
+  var s=seccion(), v=$('view');
+  v.innerHTML={inicio:vInicio,leads:vLeads,rubro:vRubro,depto:vDepto,productos:vProductos,equipo:vEquipo,campanas:vCampanas,seguimiento:vSeguimiento}[s]();
+  if(s==='inicio'){ Array.prototype.forEach.call(v.querySelectorAll('[data-p]'),function(b){ b.onclick=function(){ periodo=b.dataset.p; render(); }; }); }
+  if(s==='leads') bindLeads();
+  if(s==='campanas') $('prog').onclick=function(){ toast(AVISO); };
+  $('main').scrollTop=0;
+}
+window.addEventListener('hashchange',render);
+/* Tiempo real (regla 192): con el simulador abierto en otra pestaña, cada lead que el prospecto escribe en la reunión
+   entra aquí al instante. El evento `storage` lo dispara el navegador en las OTRAS pestañas del mismo sitio. */
+window.addEventListener('storage',function(e){
+  if(e.key!=='biomedica:leads:v1') return;
+  var m=$('main'), sc=m?m.scrollTop:0; render(); if(m) m.scrollTop=sc;
+  toast('Lead actualizado en vivo desde WhatsApp');
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var d=$('detail'); if(d) d.classList.remove('open'); } });
+render();
+})();
+</script>
+</body>
+</html>

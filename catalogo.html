@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de bioseguridad y odontología · Biomédica Supply (demo)</title>
+<style>
+@font-face{font-family:"Open Sans";font-weight:300 800;font-style:normal;font-display:swap;src:url(./assets/opensans-8a8b2b0f.woff2) format("woff2")}
+:root{--p:#0072CD;--s:#044A80;--a:#A7144C;--t:#434343}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",Inter,Arial,sans-serif;color:var(--t);background:#f4f8fc}
+img{max-width:100%;height:auto}
+.demo{background:var(--a);color:#fff;text-align:center;font-size:13px;padding:8px 12px;font-weight:600}
+header{background:#fff;border-bottom:3px solid var(--p);padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{height:48px;width:auto}
+header h1{margin:0;font-size:clamp(18px,3vw,28px);color:var(--s);font-weight:800}
+main{max-width:1240px;margin:0 auto;padding:20px}
+.filtros{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:20px;box-shadow:0 1px 4px #0001}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.fila b{font-size:13px;color:var(--s);min-width:60px}
+.chip{border:1.5px solid var(--p);background:#fff;color:var(--p);border-radius:999px;padding:6px 14px;font:600 13px "Open Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #044a8022;display:flex;flex-direction:column;scroll-margin-top:16px}
+.card:target{outline:3px solid var(--a)}
+.foto{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px;border-bottom:1px solid #e6eef6}
+.foto img{width:100%;height:100%;object-fit:contain}
+.info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h2{margin:0;font-size:15px;color:var(--s);line-height:1.3}
+.pres{font-size:12px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.04em}
+.uso{font-size:13px;margin:0;flex:1}
+.precio{display:flex;align-items:center;gap:8px}
+.precio strong{font-size:28px;color:var(--s);font-weight:800}
+.ej{background:#fde8ef;color:var(--a);font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.btn{display:block;text-align:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:8px;font-size:14px}
+.btn:hover{background:var(--s)}
+.vacio{padding:30px;text-align:center}
+footer{background:var(--s);color:#dbe9f6;padding:24px 20px;font-size:13px;text-align:center;line-height:1.7}
+footer small{display:block;margin-top:8px;opacity:.8}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.info{padding:10px}.precio strong{font-size:22px}.info h2{font-size:13px}.uso{font-size:12px}header img{height:40px}}
+</style></head><body>
+<div class="demo">Precios de ejemplo para la demo · se reemplazan por la lista vigente de Biomédica Supply</div>
+<header><img src="./assets/icon-logo.png" alt="Biomédica Supply" width="48" height="48"><h1>Catálogo de bioseguridad y odontología</h1></header>
+<main>
+<div class="filtros">
+<div class="fila"><b>Categoría</b><span id="fc"></span></div>
+<div class="fila"><b>Rubro</b><span id="fr"></span></div>
+</div>
+<div class="grid" id="g"></div>
+<div class="vacio" id="v" hidden>No hay productos para este filtro.</div>
+</main>
+<footer>
+<div><strong>Biomédica Supply</strong> · Pasaje Río Jordán 115, Urb. Bethania, El Agustino</div>
+<div>informes@biomedicasupply.com · Lun-vie 8:30-17:00 · Sáb hasta 13:00</div>
+<small>Demo preparada por IJV Agency — no es la web oficial.</small>
+</footer>
+<script>
+var P=[{"id": "guantes-nitrilo", "n": "Guantes de nitrilo Family Doctor caja x100", "pr": "Caja x100", "u": "Guantes de examen de nitrilo azul, sin látex, tallas S, M y L", "p": 28, "c": "bioseguridad", "r": "todos", "i": "assets/productos/guantes-nitrilo.png"}, {"id": "guantes-latex", "n": "Guantes de látex empolvado Alkhofar caja x100", "pr": "Caja x100", "u": "Guantes de examen de látex, tallas XS, S, M y L", "p": 22, "c": "bioseguridad", "r": "todos", "i": "assets/productos/guantes-latex.png"}, {"id": "mascarilla-3p", "n": "Mascarilla descartable 3 pliegues caja x50", "pr": "Caja x50", "u": "Mascarilla de tres capas con filtración bacteriana de 96 %", "p": 9, "c": "bioseguridad", "r": "todos", "i": "assets/productos/mascarilla-3p.png"}, {"id": "mascarilla-kn95", "n": "Mascarilla KN95 Alkhofar caja x20", "pr": "Caja x20", "u": "Mascarilla de 5 capas con puente nasal moldeable", "p": 25, "c": "bioseguridad", "r": "todos", "i": "assets/productos/mascarilla-kn95.png"}, {"id": "gorro", "n": "Gorro descartable tipo gusano Family Doctor x100", "pr": "Paquete x100", "u": "Gorro de tela no tejida, ventilado, para consultorio y quirófano", "p": 18, "c": "bioseguridad", "r": "odontológico, hospitalario, veterinario, podología, belleza", "i": "assets/productos/gorro.png"}, {"id": "cubrecalzado", "n": "Cubrecalzado antideslizante Family Doctor x100", "pr": "Paquete x100", "u": "Cubrecalzado descartable antideslizante para áreas limpias", "p": 30, "c": "bioseguridad", "r": "odontológico, hospitalario, veterinario", "i": "assets/productos/cubrecalzado.png"}, {"id": "alcohol-70-galon", "n": "Alcohol medicinal 70° solución galón 3.8 L", "pr": "Galón 3.8 L", "u": "Alcohol etílico al 70 % para antisepsia y limpieza", "p": 35, "c": "bioseguridad", "r": "todos", "i": "assets/productos/alcohol-70-galon.png"}, {"id": "alcohol-gel", "n": "Alcohol medicinal 70° gel 1 L", "pr": "Frasco 1 L", "u": "Gel de alcohol al 70 % para manos", "p": 18, "c": "bioseguridad", "r": "todos", "i": "assets/productos/alcohol-gel.png"}, {"id": "alcohol-pad", "n": "Alcohol Pad Family Doctor caja x100", "pr": "Caja x100", "u": "Paños con alcohol isopropílico al 75 % para piel antes de un procedimiento", "p": 12, "c": "bioseguridad", "r": "todos", "i": "assets/productos/alcohol-pad.png"}, {"id": "supersafe-d", "n": "Supersafe D desinfectante de superficies 1 L", "pr": "Frasco 1 L", "u": "Desinfectante de amonio cuaternario para superficies, equipos y mobiliario", "p": 45, "c": "bioseguridad", "r": "todos (incluye restaurantes y salones)", "i": "assets/productos/supersafe-d.png"}, {"id": "bio-zim", "n": "Bio Zim detergente enzimático 1 L", "pr": "Frasco 1 L", "u": "Detergente enzimático al 15 % para la limpieza previa del instrumental", "p": 55, "c": "bioseguridad", "r": "odontológico, hospitalario, veterinario, podología", "i": "assets/productos/bio-zim.png"}, {"id": "cidex-opa", "n": "Cidex OPA desinfectante de alto nivel 3.78 L", "pr": "Galón 3.78 L", "u": "Ortoftalaldehído 0.55 % para desinfección de alto nivel de instrumental", "p": 260, "c": "bioseguridad", "r": "odontológico, hospitalario, veterinario", "i": "assets/productos/cidex-opa.jpg"}, {"id": "hibiclen", "n": "Hibiclen AV 4% solución 1 L", "pr": "Frasco 1 L", "u": "Clorhexidina al 4 % para lavado de manos quirúrgico", "p": 65, "c": "bioseguridad", "r": "odontológico, hospitalario, veterinario", "i": "assets/productos/hibiclen.png"}, {"id": "gasa-dental", "n": "Gasa dental 2x2 4 pliegues paquete x200", "pr": "Paquete x200", "u": "Esponja no tejida para absorber fluidos en procedimientos dentales", "p": 15, "c": "odontología", "r": "odontológico", "i": "assets/productos/gasa-dental.png"}, {"id": "hemotamp", "n": "Hemotamp esponja hemostática dental caja x10", "pr": "Caja x10", "u": "Esponja de colágeno para el alveolo después de una extracción", "p": 75, "c": "odontología", "r": "odontológico", "i": "assets/productos/hemotamp.png"}];
+var CATS=[["todos","Todos"],["bioseguridad","Bioseguridad"],["odontología","Odontología"]];
+var RUBS=[["todos","Todos"],["odontológico","Consultorio dental"],["veterinario","Veterinaria"],["hospitalario","Clínica/Hospital"],["podología","Podología"],["belleza","Salón de belleza"],["restaurante","Restaurante"]];
+var cat="todos",rub="todos";
+function chips(id,list,get,set){var el=document.getElementById(id);el.innerHTML="";list.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x[1];b.setAttribute("aria-pressed",get()===x[0]);b.onclick=function(){set(x[0]);render()};el.appendChild(b)})}
+function aplica(p){if(cat!=="todos"&&p.c!==cat)return false;if(rub==="todos")return true;var r=p.r;if(r.indexOf("todos")===0)return true;return r.indexOf(rub)>-1}
+function render(){
+chips("fc",CATS,function(){return cat},function(v){cat=v});chips("fr",RUBS,function(){return rub},function(v){rub=v});
+var g=document.getElementById("g");g.innerHTML="";var n=0;
+P.forEach(function(p){if(!aplica(p))return;n++;var a=document.createElement("article");a.className="card";a.id=p.id;
+a.innerHTML='<div class="foto"><img src="'+p.i+'" alt="'+p.n+'" loading="lazy"></div><div class="info"><span class="pres">'+p.pr+'</span><h2>'+p.n+'</h2><p class="uso">'+p.u+'</p><div class="precio"><strong>S/ '+p.p.toFixed(2)+'</strong><span class="ej">Ejemplo</span></div><a class="btn" href="whatsapp.html?mock=1">Pedir por WhatsApp</a></div>';
+g.appendChild(a)});
+document.getElementById("v").hidden=n>0;
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&!window._h){window._h=1;t.scrollIntoView()}}}
+render();
+</script></body></html>
